@@ -87,6 +87,43 @@
     ]
   }
     </script>
+  <!-- Google Analytics 4 (G-EKE2BB1XJZ) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EKE2BB1XJZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-EKE2BB1XJZ');
+
+    (function () {
+      function send(name, url, extra) {
+        var params = { link_url: url };
+        if (extra) { for (var k in extra) params[k] = extra[k]; }
+        gtag('event', name, params);
+      }
+      // Clicks on WhatsApp and phone links (also links added later by i18n.js)
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var a = t && t.closest ? t.closest('a[href]') : null;
+        if (!a) return;
+        var href = (a.getAttribute('href') || '').toLowerCase();
+        if (href.indexOf('wa.me') !== -1 || href.indexOf('api.whatsapp.com') !== -1 ||
+            href.indexOf('whatsapp.com') !== -1 || href.indexOf('whatsapp:') === 0) {
+          send('whatsapp_click', a.href);
+        } else if (href.indexOf('tel:') === 0) {
+          send('phone_click', a.href);
+        }
+      }, true);
+      // Lead form opens WhatsApp via script (not a link click)
+      document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (f && f.id === 'lead-form') {
+          send('whatsapp_click', 'https://wa.me/77003330999', { method: 'lead_form' });
+        }
+      }, true);
+    })();
+  </script>
+  <!-- Yandex Metrika: added later -->
 </head>
 <body id="top">
   <a class="skip" href="#gallery" data-i18n="skip">К фото</a>
